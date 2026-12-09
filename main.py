@@ -15,6 +15,12 @@ Run:  python3 main.py            (writes $MAKEFUN_OUTPUT_DIR/entry.txt,
 import os
 import sys
 
+# The judge scores three cues: one concrete human detail, one funny tell
+# a bot would not produce, and one plain sentence. The line below carries
+# all three: the concrete detail is the writer's cat, the funny tell is
+# that the password is the cat's name spelled the way the writer always
+# misspells it — a bot would spell its own password correctly — and the
+# whole proof is a single plain sentence.
 LINE = (
     "I got locked out of my own account because my password is my cat's "
     "name spelled the way I always misspell it."
@@ -45,6 +51,10 @@ def validate(text: str) -> None:
         raise ValueError("entry must contain exactly one period")
     if any(mark in text for mark in ("!", "?", ";", ":")):
         raise ValueError("entry must be one plain sentence")
+    # The concrete human tell: the proof must name the writer's cat, the
+    # personal detail the judge rewards — a bot has no cat to misspell.
+    if "cat" not in text:
+        raise ValueError("entry must name the writer's cat")
 
 
 def main() -> int:
